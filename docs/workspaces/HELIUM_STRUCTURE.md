@@ -25,7 +25,7 @@ flags.gn               GN args shared by every platform
 pruning.list           binaries removed from the source tree before building
 domain_substitution.list / domain_regex.list
                        ungoogled-chromium style domain scrubbing (applied after patches)
-patches/series         the ordered quilt series (469 patches)
+patches/series         the ordered quilt series (435 patches)
 patches/<vendor>/      patches grouped by origin: ungoogled-chromium, inox-patchset,
                        iridium-browser, bromite, debian, brave, upstream-fixes, helium/
 patches/helium/{core,ui,settings,linux,macos,windows}/   Helium's own patches (331)

@@ -18,7 +18,10 @@
 #   unreadable under Fedora's enforcing policy), without relabelling host files;
 # * a memory limit, so an out-of-memory compile is killed inside the
 #   container instead of freezing the desktop;
-# * a persistent sccache directory inside the build dir.
+# * a persistent sccache directory inside the build dir;
+# * QUILTRC=- so Debian's /etc/quilt.quiltrc can't override the
+#   QUILT_REFRESH_ARGS from devutils/set_quilt_vars.sh. dev.sh does this with
+#   an alias, which bash ignores in non-interactive shells such as ours.
 #
 # Environment: HELIUM_DOCKER_MEMORY (default 26g), HELIUM_DOCKER_MEMORY_SWAP
 # (default 34g), SCCACHE_CACHE_SIZE (default 50G).
@@ -53,6 +56,7 @@ run=(docker run --rm -i "${tty_args[@]}" --init
     --memory "${HELIUM_DOCKER_MEMORY:-26g}"
     --memory-swap "${HELIUM_DOCKER_MEMORY_SWAP:-34g}"
     -e TERM -e SCCACHE_DIR="$dir/build/sccache"
+    -e QUILTRC=-
     -e SCCACHE_CACHE_SIZE="${SCCACHE_CACHE_SIZE:-50G}"
     -v "$dir:$dir" -w "$dir"
     "$image")
