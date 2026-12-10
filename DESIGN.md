@@ -1,6 +1,6 @@
 # Helium Workspaces & Follow-me Sync: Design
 
-Status: **DRAFT, waiting for your approval.** No implementation has started.
+Status: **DRAFT, waiting for your approval.** D1, D2, D8 and D12 are decided (2026-12-10); the rest are still my recommendations. No implementation has started.
 Baseline: Helium `033c8ac` on Chromium 159.0.8154.58.
 Background reading: [`docs/workspaces/HELIUM_STRUCTURE.md`](docs/workspaces/HELIUM_STRUCTURE.md).
 
@@ -465,22 +465,30 @@ chromium/components/helium_workspaces_extension/
 
 | ID | Question | My recommendation |
 |---|---|---|
-| D1 | Building on focus mode means a workspace can't contain your own tab groups. OK? | Yes. Nested groups would force option W2 (~25 patched files). |
-| D2 | Default workspace shortcuts? Linux Chromium uses Ctrl+1..9 and Alt+1..9 for tabs. | Ctrl+Alt+1..9 for workspaces, Ctrl+Alt+←/→ for previous/next, all rebindable |
+| D1 | Building on focus mode means a workspace can't contain your own tab groups. OK? | **Decided: yes for now. Tab groups inside workspaces are wanted later** (see §9) |
+| D2 | Default workspace shortcuts? Linux Chromium uses Ctrl+1..9 and Alt+1..9 for tabs. | **Decided: Ctrl+Alt+1..9**, Ctrl+Alt+←/→ for previous/next, all rebindable |
 | D3 | Multi-window: workspace definitions shared per profile, tabs per window? | Yes (Zen classic) |
 | D4 | Switcher placement: horizontal = start of strip; vertical = bottom container? | Yes |
 | D5 | Commands via per-sender outbox plus acks instead of target-cleared queues? | Yes (safe on Gist) |
 | D6 | Per-workspace pins: may I add a one-line guard in Helium's `HeliumPinsService` (a merge-conflict point)? | Yes. The alternative is per-workspace pins that aren't real pinned tabs, which is a much bigger UI patch. |
 | D7 | Workspaces in incognito windows? | Off |
-| D8 | Takeover safety: tabs that only exist locally get closed. | Automatic takeover with a toast "Took over from *laptop* · Undo" (undo restores the pre-takeover state for 2 minutes); the closed tabs also go to Recently Closed |
+| D8 | Takeover safety: tabs that only exist locally get closed. | **Decided:** automatic takeover with a toast "Took over from *laptop* · Undo" (undo restores the pre-takeover state for 2 minutes); the closed tabs also go to Recently Closed |
 | D8b | Closing the last tab of a workspace | Opens a New Tab in that workspace |
 | D8c | Pinning: "Pin" = essential, "Pin to workspace" separate | Yes |
 | D9 | Standalone sync instead of Helium's vault/`SESSIONS` | Standalone |
 | D10 | KDF: PBKDF2-600k (native WebCrypto) vs Argon2id (vendored WASM) | PBKDF2 for v1 |
 | D11 | Shutdown-delay patch for a reliable final upload | Skip in v1 and rely on focus-loss uploads; add it if you notice gaps |
-| D12 | Where to build (see HELIUM_STRUCTURE.md §5): this cloud session can't do it | Your Linux machine, with `workspaces-dev/bootstrap-linux.sh` |
+| D12 | Where to build (see HELIUM_STRUCTURE.md §5): this cloud session can't do it | **Decided: your Linux machine** (32 GB RAM, connected to this session), with `workspaces-dev/bootstrap-linux.sh` |
 
 ## 9. Risks
+
+* **Tab groups inside workspaces (wanted later, D1).** Focus mode can't
+  nest groups. To keep that door open, all workspace logic talks to the tab
+  model through one `WorkspaceDelegate` / membership interface, never by
+  assuming "workspace == group" outside `WorkspaceController`. Later we can
+  either switch to option W2 (our own visibility bit, more patches) or follow
+  upstream if focus mode gains nesting. The sync record format already
+  stores workspace membership per tab, not per group, so it won't change.
 
 * **Focus mode is upstream-experimental.** It may change shape or be
   removed. Mitigations: our hooks are behind one delegate interface, browser
