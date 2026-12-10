@@ -1,6 +1,6 @@
 # Helium Workspaces & Follow-me Sync: Design
 
-Status: **DRAFT, waiting for your approval.** D1, D2, D8 and D12 are decided (2026-12-10); the rest are still my recommendations. No implementation has started.
+Status: **DRAFT, waiting for your approval.** D1–D4, D6–D8, D8c and D12 are decided (2026-12-10); the rest are still my recommendations. No implementation has started.
 Baseline: Helium `033c8ac` on Chromium 159.0.8154.58.
 Background reading: [`docs/workspaces/HELIUM_STRUCTURE.md`](docs/workspaces/HELIUM_STRUCTURE.md).
 
@@ -467,14 +467,14 @@ chromium/components/helium_workspaces_extension/
 |---|---|---|
 | D1 | Building on focus mode means a workspace can't contain your own tab groups. OK? | **Decided: yes for now. Tab groups inside workspaces are wanted later** (see §9) |
 | D2 | Default workspace shortcuts? Linux Chromium uses Ctrl+1..9 and Alt+1..9 for tabs. | **Decided: Ctrl+Alt+1..9**, Ctrl+Alt+←/→ for previous/next, all rebindable |
-| D3 | Multi-window: workspace definitions shared per profile, tabs per window? | Yes (Zen classic) |
-| D4 | Switcher placement: horizontal = start of strip; vertical = bottom container? | Yes |
+| D3 | Multi-window: workspace definitions shared per profile, tabs per window? | **Decided: yes** (Zen classic) |
+| D4 | Switcher placement: horizontal = start of strip; vertical = bottom container? | **Decided: yes** |
 | D5 | Commands via per-sender outbox plus acks instead of target-cleared queues? | Yes (safe on Gist) |
-| D6 | Per-workspace pins: may I add a one-line guard in Helium's `HeliumPinsService` (a merge-conflict point)? | Yes. The alternative is per-workspace pins that aren't real pinned tabs, which is a much bigger UI patch. |
-| D7 | Workspaces in incognito windows? | Off |
+| D6 | Per-workspace pins: may I add a one-line guard in Helium's `HeliumPinsService` (a merge-conflict point)? | **Decided: yes** (Essentials = Helium pins, plus per-workspace pins) |
+| D7 | Workspaces in incognito windows? | **Decided: off** |
 | D8 | Takeover safety: tabs that only exist locally get closed. | **Decided:** automatic takeover with a toast "Took over from *laptop* · Undo" (undo restores the pre-takeover state for 2 minutes); the closed tabs also go to Recently Closed |
 | D8b | Closing the last tab of a workspace | Opens a New Tab in that workspace |
-| D8c | Pinning: "Pin" = essential, "Pin to workspace" separate | Yes |
+| D8c | Pinning: "Pin" = essential, "Pin to workspace" separate | **Decided: yes** |
 | D9 | Standalone sync instead of Helium's vault/`SESSIONS` | Standalone |
 | D10 | KDF: PBKDF2-600k (native WebCrypto) vs Argon2id (vendored WASM) | PBKDF2 for v1 |
 | D11 | Shutdown-delay patch for a reliable final upload | Skip in v1 and rely on focus-loss uploads; add it if you notice gaps |
