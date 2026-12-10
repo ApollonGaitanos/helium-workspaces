@@ -13,8 +13,11 @@
 # helium-linux and a symlink would point outside the container).
 #
 # Then either
-#   Docker (any distro):     cd DIR/helium-linux && scripts/docker-build.sh
+#   Dev loop, any distro:    workspaces-dev/docker-dev.sh --build-image, then
+#                            workspaces-dev/docker-dev.sh --dir DIR/helium-linux he setup
 #   Dev loop (Debian-based): cd DIR/helium-linux && source scripts/dev.sh && he setup && he build
+#   Official build:          cd DIR/helium-linux && scripts/docker-build.sh
+#                            (fails under SELinux enforcing: its -v mount has no label option)
 set -euo pipefail
 
 dir="${HOME}/helium-build"
@@ -29,7 +32,7 @@ while [ $# -gt 0 ]; do
         --fork) fork="$2"; shift 2;;
         --branch) branch="$2"; shift 2;;
         --docker-image) docker_image=true; shift;;
-        -h|--help) sed -n 6,18p "$0"; exit 0;;
+        -h|--help) sed -n 6,21p "$0"; exit 0;;
         *) echo "unknown argument: $1" >&2; exit 2;;
     esac
 done
@@ -52,6 +55,9 @@ done
 command -v quilt >/dev/null || warn "quilt not found (needed for the dev loop / editing patches)"
 if command -v docker >/dev/null; then
     docker info >/dev/null 2>&1 || warn "docker is installed but not usable by this user"
+    if [ "$(getenforce 2>/dev/null)" = Enforcing ]; then
+        warn "SELinux is enforcing: use workspaces-dev/docker-dev.sh, not scripts/docker-build.sh"
+    fi
 else
     warn "docker not found (needed for scripts/docker-build.sh on non-Debian distros)"
 fi
@@ -98,6 +104,9 @@ Ready. Nothing has been compiled.
 Chromium version: $(cat "$main/chromium_version.txt")
 
 Next step (only once you decide to start the multi-hour build):
-  Docker:   cd $dir/helium-linux && scripts/docker-build.sh
-  Dev loop: cd $dir/helium-linux && source scripts/dev.sh && he setup && he build && he run
+  Dev loop in Docker: workspaces-dev/docker-dev.sh --build-image
+                      workspaces-dev/docker-dev.sh --dir $dir/helium-linux he setup
+                      workspaces-dev/docker-dev.sh --dir $dir/helium-linux build -k 0 -j 16
+  Dev loop (Debian):  cd $dir/helium-linux && source scripts/dev.sh && he setup && he build && he run
+  Official build:     cd $dir/helium-linux && scripts/docker-build.sh
 EOF

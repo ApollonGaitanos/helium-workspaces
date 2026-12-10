@@ -27,6 +27,7 @@ waiting for approval._
 |---|---|---|
 | `DESIGN.md`, `CHANGES.md`, `docs/workspaces/` | 0 | Design and study notes |
 | `workspaces-dev/bootstrap-linux.sh` | 0 | Prepares a build checkout on a Linux host (never starts a build) |
+| `workspaces-dev/docker-dev.sh`, `workspaces-dev/dev.Dockerfile` | 0 | Runs the `he` dev loop (component build) inside helium-linux's Debian image on non-Debian hosts. Adds quilt, mounts the checkout at its host path, disables SELinux labelling for the container (`scripts/docker-build.sh` can't read its mount under Fedora's enforcing policy), and sets a memory limit |
 
 ## Upstream-file edits
 
